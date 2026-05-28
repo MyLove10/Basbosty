@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 صفحة بسبوسه السرية 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Global Music Player -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+    <button class="floating-music-btn" id="floating-music-btn" onclick="toggleMusic()" style="display:none;">
+        <span id="music-icon">🎵</span>
+    </button>
+
+    <!-- ============ SECTION 1: LOADING SCREEN ============ -->
+    <section id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="heart-loader">
+                <div class="heart-beat">💗</div>
+            </div>
+            <p class="loading-text">جاري التحميل<span class="dots"></span></p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 2: PASSWORD SCREEN ============ -->
+    <section id="password-screen" class="screen">
+        <div class="password-content">
+            <div class="lock-icon">🔒</div>
+            <h1 class="password-title">الصفحة دي سريّة</h1>
+            <p class="password-subtitle">جاهزة يا بسبوستي؟ 💕</p>
+            <div class="password-form">
+                <input type="password" id="password-input" placeholder="أدخلي كلمة السر" autocomplete="off">
+                <button id="password-btn" onclick="checkPassword()">
+                    <span>ادخلي 💝</span>
+                </button>
+            </div>
+            <p id="password-error" class="password-error"></p>
+            <p class="password-hint">تلميح: الكلمة اللي بتوصف اللي بينا 💕</p>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 3: WELCOME SCREEN ============ -->
+    <section id="welcome-screen" class="screen">
+        <div class="welcome-content">
+            <div class="welcome-hearts">💕</div>
+            <h1 class="welcome-title">أهلاً بيكي</h1>
+            <h2 class="welcome-name">يا بسبوستي 🤍</h2>
+            <p class="welcome-subtitle">الصفحة دي معمولة خصيصاً ليكي</p>
+            <button class="next-btn" onclick="goToSection('cards-screen')">
+                يلا نبدأ 💫
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 4: INTERACTIVE CARDS ============ -->
+    <section id="cards-screen" class="screen">
+        <div class="cards-content">
+            <h2 class="section-title">اضغطي على كل كارت 💝</h2>
+            <div class="cards-container">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">❤️</span>
+                            <span class="card-text">بحبك</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>أنتِ أحلى حاجة حصلتلي في حياتي يا بسبوستي 💕</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">💘</span>
+                            <span class="card-text">بموت فيكي</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>مش قادر أتخيل حياتي من غيرك يا عمري 🥺</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">💖</span>
+                            <span class="card-text">بعشقك</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>أنتِ كل دنيتي ومفيش حد مكانك أبداً 👑</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" id="cards-next-btn" style="display:none;" onclick="goToSection('letter-screen')">
+                كملي 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 5: LOVE LETTER ============ -->
+    <section id="letter-screen" class="screen">
+        <div class="letter-content">
+            <div class="letter-envelope">💌</div>
+            <h2 class="section-title">رسالة ليكي يا بسبوستي</h2>
+            <div class="letter-paper">
+                <p class="letter-text">
+                    يا بسبوستي...
+                    <br><br>
+                    مش عارف أبدأ منين بس كل اللي أقدر أقوله إنك أجمل حاجة حصلتلي في حياتي. من أول يوم شفتك فيه وأنا عارف
+                    إنك الشخص اللي عايز أكمل معاه باقي عمري.
+                    <br><br>
+                    بحبك بطريقة مش عادية، بحبك بكل قلبي وبكل حتة فيا. أنتِ مش بس حبيبتي، أنتِ صاحبتي وسندي وأملي في
+                    الدنيا دي.
+                    <br><br>
+                    كل لحظة بقضيها معاكي بتبقى أحلى لحظة في حياتي. ابتسامتك بتنور الدنيا كلها وضحكتك بتخلي قلبي يطير من
+                    الفرح.
+                    <br><br>
+                    ربنا يخليكي ليا يا رب ويكمل فرحتنا على خير. وعايزك تعرفي إنك أغلى حاجة عندي في الوجود كله.
+                    <br><br>
+                    بحبك يا بسبوستي أكتر من أي كلام يتقال 💕
+                </p>
+            </div>
+            <button class="next-btn" onclick="goToSection('dates-screen')">
+                كملي 💕
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 6: IMPORTANT DATES ============ -->
+    <section id="dates-screen" class="screen">
+        <div class="dates-content">
+            <h2 class="section-title">تواريخ مهمة 📅</h2>
+
+            <div class="date-card">
+                <div class="date-icon">💍</div>
+                <h3>يوم ما اتقدمتلك</h3>
+                <p class="date-value">10 / 05 / 2026</p>
+            </div>
+
+            <div class="date-card">
+                <div class="date-icon">📖</div>
+                <h3>يوم قراية الفاتحة</h3>
+                <p class="date-value">22 / 05 / 2026</p>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('timer-screen')">
+                شوفي العداد ⏱️
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 7: TIMER/COUNTER ============ -->
+    <section id="timer-screen" class="screen">
+        <div class="timer-content">
+            <h2 class="section-title">مر علينا مع بعض 💑</h2>
+            <p class="timer-subtitle">من يوم ما اتقدمتلك 💍</p>
+
+            <div class="timer-container">
+                <div class="timer-box">
+                    <span id="timer-days" class="timer-number">0</span>
+                    <span class="timer-label">يوم</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-hours" class="timer-number">0</span>
+                    <span class="timer-label">ساعة</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-minutes" class="timer-number">0</span>
+                    <span class="timer-label">دقيقة</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-seconds" class="timer-number">0</span>
+                    <span class="timer-label">ثانية</span>
+                </div>
+            </div>
+
+            <p class="timer-message">وإن شاء الله العمر كله مع بعض 💕</p>
+
+            <button class="next-btn" onclick="goToSection('gallery-screen')">
+                شوفي صورنا 📸
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 8: PHOTO GALLERY ============ -->
+    <section id="gallery-screen" class="screen">
+        <div class="gallery-content">
+            <h2 class="section-title">صورنا مع بعض 📸</h2>
+
+            <div class="gallery-slider" id="gallery-slider">
+                <div class="gallery-slide">
+                    <div class="photo-frame">
+                        <img src="images/photo1.jpeg" alt="صورتنا" loading="lazy">
+                    </div>
+                    <p class="photo-caption">أحلى لحظة في حياتي 💍</p>
+                </div>
+                <div class="gallery-slide">
+                    <div class="photo-frame">
+                        <img src="images/photo2.jpeg" alt="صورتنا" loading="lazy">
+                    </div>
+                    <p class="photo-caption">أنتِ أجمل حاجة حصلتلي 🤍</p>
+                </div>
+                <div class="gallery-slide">
+                    <div class="photo-frame">
+                        <img src="images/photo3.jpeg" alt="صورتنا" loading="lazy">
+                    </div>
+                    <p class="photo-caption">بحب أبص في عينيكي 👀💕</p>
+                </div>
+                <div class="gallery-slide">
+                    <div class="photo-frame">
+                        <img src="images/photo4.jpeg" alt="صورتنا" loading="lazy">
+                    </div>
+                    <p class="photo-caption">كل لحظة معاكي بتبقى جنة 🌹</p>
+                </div>
+                <div class="gallery-slide">
+                    <div class="photo-frame">
+                        <img src="images/photo5.jpeg" alt="صورتنا" loading="lazy">
+                    </div>
+                    <p class="photo-caption">حبيبتي للأبد إن شاء الله 💕</p>
+                </div>
+            </div>
+
+            <div class="gallery-dots" id="gallery-dots"></div>
+
+            <div class="gallery-nav">
+                <button class="gallery-arrow" onclick="prevSlide()">→</button>
+                <button class="gallery-arrow" onclick="nextSlide()">←</button>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('secrets-screen')">
+                عندي كمان حاجة 🤫
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 9: SECRET ENVELOPES ============ -->
+    <section id="secrets-screen" class="screen">
+        <div class="secrets-content">
+            <h2 class="section-title">رسائل سرية 🤫</h2>
+            <p class="secrets-subtitle">افتحيهم واحدة واحدة 💌</p>
+
+            <div class="secrets-container">
+                <div class="secret-envelope" onclick="openEnvelope(this, 0)">
+                    <div class="envelope-front">
+                        <span class="envelope-number">1</span>
+                        <span class="envelope-icon">💌</span>
+                    </div>
+                    <div class="envelope-message">
+                        <p>أول ما شفتك قلبي اختارك من غير ما أحس ❤️</p>
+                    </div>
+                </div>
+
+                <div class="secret-envelope locked" onclick="openEnvelope(this, 1)">
+                    <div class="envelope-front">
+                        <span class="envelope-number">2</span>
+                        <span class="envelope-icon">🔒</span>
+                    </div>
+                    <div class="envelope-message">
+                        <p>كل يوم بحبك أكتر من اللي قبله يا بسبوستي 💕</p>
+                    </div>
+                </div>
+
+                <div class="secret-envelope locked" onclick="openEnvelope(this, 2)">
+                    <div class="envelope-front">
+                        <span class="envelope-number">3</span>
+                        <span class="envelope-icon">🔒</span>
+                    </div>
+                    <div class="envelope-message">
+                        <p>ربنا يخليكي ليا ويكمل فرحتنا على خير يا رب 🤲</p>
+                    </div>
+                </div>
+
+                <div class="secret-envelope locked" onclick="openEnvelope(this, 3)">
+                    <div class="envelope-front">
+                        <span class="envelope-number">4</span>
+                        <span class="envelope-icon">🔒</span>
+                    </div>
+                    <div class="envelope-message">
+                        <p>أنتِ أحلى قدر وأجمل نصيب في حياتي يا عمري 👑💍</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="next-btn" id="secrets-next-btn" style="display:none;" onclick="goToSection('final-screen')">
+                آخر حاجة 💝
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 10: FINAL MESSAGE ============ -->
+    <section id="final-screen" class="screen">
+        <div class="final-content">
+            <div class="final-hearts">
+                <span>💕</span>
+                <span>💗</span>
+                <span>💖</span>
+            </div>
+            <h1 class="final-title">بحبك يا بسبوستي</h1>
+            <p class="final-message">
+                أنتِ أحلى حاجة ربنا أداهالي
+                <br>
+                وإن شاء الله هفضل أحبك وأسعدك طول عمري
+                <br>
+                💍 العمر كله معاكي يا حبيبتي 💍
+            </p>
+            <div class="final-date">
+                <p>يوم ما اتقدمتلك: 10/05/2026 💍</p>
+                <p>الفاتحة: 22/05/2026 📖</p>
+            </div>
+            <div class="final-signature">
+                <p>من حبيبك اللي بيموت فيكي 💕</p>
+            </div>
+
+            <button class="restart-btn" onclick="restartPage()">
+                من الأول تاني 🔄
+            </button>
+
+            <div class="copyright">
+                <p>تم صناعة الموقع بواسطة</p>
+                <p class="copyright-name">Abdelrahman Mohamed</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
